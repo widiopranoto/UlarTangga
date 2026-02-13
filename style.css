@@ -1,0 +1,257 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(135deg, #4a148c, #7b1fa2); /* Purple Gradient */
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+h1 {
+    font-family: 'Fredoka One', cursive;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    font-size: 3rem;
+    color: #ffd700; /* Gold */
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s;
+    background: rgba(0,0,0,0.5); /* Semi-transparent overlay */
+}
+
+.screen.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Start Screen */
+#start-screen {
+    background: rgba(74, 20, 140, 0.9);
+    z-index: 100;
+}
+
+.player-select button {
+    background: #ff4081; /* Pink accent */
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Fredoka One', cursive;
+}
+
+.player-select button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+}
+
+/* Game Layout */
+.game-layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 1200px;
+    width: 95%;
+    height: 90vh;
+}
+
+#board-container {
+    position: relative;
+    width: 80vh; /* Keep it square-ish based on height */
+    height: 80vh;
+    background: #f3e5f5; /* Light purple */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden; /* Hide overflow */
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+.cell {
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-weight: bold;
+    color: #4a148c;
+    font-size: 0.8rem;
+}
+
+.cell:nth-child(even) {
+    background-color: rgba(123, 31, 162, 0.1);
+}
+.cell:nth-child(odd) {
+    background-color: rgba(123, 31, 162, 0.05);
+}
+
+/* Player Tokens */
+.player-token {
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 10;
+    transition: all 0.5s ease-in-out;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    border: 2px solid white;
+}
+
+.player-1 { background-color: #f44336; } /* Red */
+.player-2 { background-color: #2196f3; } /* Blue */
+.player-3 { background-color: #4caf50; } /* Green */
+.player-4 { background-color: #ffeb3b; } /* Yellow */
+
+/* Canvas Overlay */
+#lines-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through */
+    z-index: 5;
+}
+
+/* Controls */
+#controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+#turn-indicator {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#dice-container {
+    margin: 20px 0;
+    perspective: 1000px;
+}
+
+#dice {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: #4a148c;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.5s;
+    user-select: none;
+}
+
+#dice.rolling {
+    animation: roll 0.5s infinite linear;
+}
+
+@keyframes roll {
+    0% { transform: rotateX(0) rotateY(0); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+#roll-btn {
+    background: #ffca28; /* Amber */
+    color: #4a148c;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    transition: transform 0.1s;
+}
+
+#roll-btn:active {
+    transform: scale(0.95);
+}
+
+#roll-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message-log {
+    margin-top: 20px;
+    font-style: italic;
+    min-height: 1.2em;
+}
+
+/* Winner Screen */
+#winner-screen {
+    background: rgba(74, 20, 140, 0.95);
+    z-index: 200;
+}
+
+#winner-text {
+    font-size: 4rem;
+    color: #ffd700;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .game-layout {
+        flex-direction: column;
+        height: auto;
+        overflow-y: auto;
+    }
+    #board-container {
+        width: 90vw;
+        height: 90vw;
+    }
+}
